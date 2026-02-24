@@ -1,0 +1,80 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: numcpu-unlimited
+  namespace: default
+spec:
+  template:
+    spec:
+      containers:
+        - name: numcpu
+          image: numcpu-k8s:latest
+          imagePullPolicy: Never
+      restartPolicy: Never
+  backoffLimit: 0
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: numcpu-500m
+  namespace: default
+spec:
+  template:
+    spec:
+      containers:
+        - name: numcpu
+          image: numcpu-k8s:latest
+          imagePullPolicy: Never
+          resources:
+            requests:
+              cpu: "500m"    # 0.5 CPU
+              memory: "32Mi"
+            limits:
+              cpu: "500m"    # 0.5 CPU
+              memory: "64Mi"
+      restartPolicy: Never
+  backoffLimit: 0
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: numcpu-1cpu
+  namespace: default
+spec:
+  template:
+    spec:
+      containers:
+        - name: numcpu
+          image: numcpu-k8s:latest
+          imagePullPolicy: Never
+          resources:
+            requests:
+              cpu: "1"
+              memory: "32Mi"
+            limits:
+              cpu: "1"
+              memory: "64Mi"
+      restartPolicy: Never
+  backoffLimit: 0
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: numcpu-2cpu
+  namespace: default
+spec:
+  template:
+    spec:
+      containers:
+        - name: numcpu
+          image: numcpu-k8s:latest
+          imagePullPolicy: Never
+          resources:
+            requests:
+              cpu: "2"
+              memory: "32Mi"
+            limits:
+              cpu: "2"
+              memory: "64Mi"
+      restartPolicy: Never
+  backoffLimit: 0

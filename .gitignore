@@ -30,3 +30,9 @@ go.work.sum
 # Editor/IDE
 # .idea/
 # .vscode/
+
+# POC artifacts
+numcpu-k8s
+*.pptx
+create_ppt.py
+blogpost.md
